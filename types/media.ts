@@ -22,3 +22,12 @@ export type RawAnimeApiData = {
   coverUrl: string;
   releaseYear: number;
 };
+
+export interface SearchMedia {
+  id: string;
+  type: MediaType;
+  title: string;
+  description?: string | null;
+  coverUrl?: string | null;
+  releaseYear?: number | null;
+}

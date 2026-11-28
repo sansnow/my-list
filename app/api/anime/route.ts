@@ -7,6 +7,7 @@ const query = `
           id
           title {
             english
+            romaji
           }
           description(asHtml: false)
           coverImage {
@@ -28,13 +29,13 @@ type RawApiData = {
     romaji: string;
   };
   description: string;
-  coverUrl: {
+  coverImage: {
     large: string;
     medium: string;
     extraLarge: string;
     color: string | null;
   };
-  releaseYear: null | number;
+  seasonYear: null | number;
 };
 
 export async function GET(request: NextRequest) {

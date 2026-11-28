@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
         const data: RAWResponse = await response.json();
 
         const games = data.results.map((game) => ({
-            id: game.id,
+            id: String(game.id),
             title: game.name,
             type: "game",
             coverUrl: game.background_image,
