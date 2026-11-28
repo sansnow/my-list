@@ -68,3 +68,32 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(data, { status: 201 });
 };
+
+export async function GET() {
+    const supabase = await createClient();
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+        return NextResponse.json(
+            { error: "unauthorized" },
+            { status: 401 },
+        );
+    }
+
+    const { data, error } = await supabase
+        .from("library_items")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false});
+
+    
+    if (error) {
+        return NextResponse.json(
+            { error: "Failed to fetch library" },
+            { status: 500 }
+        );
+    }
+
+    return NextResponse.json(data);
+}
