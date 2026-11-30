@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
+import LogoutButton from "./LogoutButton";
 
 export default function Navbar() {
   return (
@@ -13,6 +14,8 @@ export default function Navbar() {
 
         <Search className="cursor-pointer"/>
       </div>
+
+      <LogoutButton/>
     </div>
   );
 }
