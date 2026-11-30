@@ -1,13 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #151515;
+  --foreground: #e8e3e3;
+
+  --card: #222222;
+  --sidebar: #1c1c1c;
+  --secondary: #2e2e2e;
+  --secondary-hover: #3b3b3b;
+
+  --primary: #8aa6a2;
+  --primary-foreground: #151515;
+  --primary-hover: #a5bdb8;
+  
+  --border: #424242;
+  --input-border: #807c7c;
+
+  --muted: #bbb6b6;
+
+  --success: #98a28a;
+  --warning: #d9bc8c;
+  --danger: #d18a8d;
+  --info: #8da3b9;
+  --accent: #8da3b9;
+  --ring: #8da3b9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-sidebar: var(--sidebar);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-border: var(--border);
+  --color-input-border: var(--input-border);
+  --color-muted: var(--muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-accesnt: var(--accent);
+  --color-ring: var(--ring);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -23,4 +65,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-outfit), Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground)
 }
