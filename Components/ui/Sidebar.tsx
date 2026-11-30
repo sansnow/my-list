@@ -6,12 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Sidebar() {
-
-
     const pathname = usePathname();
-
     const [isOpen, setIsOpen] = useState(true);
-
     const sidebarLinks = ["anime", "books", "movies", "games"]
 
     return (
@@ -24,17 +20,9 @@ export default function Sidebar() {
             </div>
 
             {isOpen ? <ul className="w-full my-4 flex flex-col items-center justify-center gap-2 ">
-
                 {sidebarLinks.map((name, idx) => (<Link href={`${name}`} key={idx} className={`w-full p-2 rounded cursor-pointer ${name == pathname.slice(1) ? "bg-secondary" : ""} capitalize hover: hover:text-primary-hover`}>
                     {name}
                 </Link>))}
-                    {}
-
-                {/* <Link href={"/books"} className={`w-full p-2 rounded cursor-pointer hover:bg-primary-foreground hover:text-primary-hover`}>Books</Link>
-                <Link href={"/movies"} className={`w-full p-2 rounded cursor-pointer hover:bg-primary-foreground hover:text-primary-hover`}>Movies</Link>
-                <Link href={"/games"} className={`w-full p-2 rounded cursor-pointer hover:bg-primary-foreground hover:text-primary-hover`}>Games</Link> */}
-
-
             </ul> : <></>}
 
 
