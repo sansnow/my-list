@@ -19,7 +19,7 @@ export default async function Home() {
             description={mediaa.description}
             type={mediaa.type}
             releaseYear={mediaa.releaseYear}
-            status="completed"
+            status={mediaa.status}
             coverUrl={mediaa.coverUrl}
             id={mediaa.id}
           ></Card>

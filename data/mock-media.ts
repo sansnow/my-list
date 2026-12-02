@@ -8,7 +8,7 @@ export const mockMedia: Media[] = [
         coverUrl: "/images/naruto.jpg",
         description: "Naruto Uzumaki, a young outcast ninja who dreams of becoming the Hokage, the leader of his village",    
         releaseYear: 1999,
-        status: "completed"
+        status: "planned"
     },
     {
         id: "1",
@@ -26,7 +26,7 @@ export const mockMedia: Media[] = [
         coverUrl: "/images/batman.jpg",
         description: "A rich man becomes a superhero",
         releaseYear: 1989,
-        status: "completed"
+        status: "dropped"
     },
     {
         id: "3",

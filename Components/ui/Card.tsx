@@ -1,5 +1,5 @@
 import type { Media } from "@/types/media";
-import { CheckCircle2 } from "lucide-react";
+import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide-react";
 import Image from "next/image";
 
 const Card = ({
@@ -10,6 +10,27 @@ const Card = ({
   coverUrl,
   releaseYear = 1999,
 }: Media, showStatus = true) => {
+
+  const statusIcons = {
+    planned: Bookmark,
+    in_progress: CirclePlay,
+    completed: CheckCircle2,
+    on_hold: CirclePause,
+    dropped: CircleX,
+  };
+
+   const statusColors = {
+    planned: "text-info",
+    in_progress: "text-warning",
+    completed: "text-success",
+    on_hold: "text-accent",
+    dropped: "text-danger",
+  };
+
+  const StatusIcon = statusIcons[status];
+  const StatusColor = statusColors[status];
+  console.log(status);
+  
   return (
     <div className=" bg-card rounded-xl border border-border flex flex-col">
       <div>
@@ -25,8 +46,8 @@ const Card = ({
         <div className="p-2 flex flex-col gap-y-2.5">
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold capitalize">{title.replace("_", " ")}</h1>
-            {showStatus && (<div className="progress_div flex items-center text-sm bg-success/35 capitalize w-fit p-1 px-2 rounded-2xl gap-1">
-              <CheckCircle2 className="size-4" />
+            {showStatus && (<div className={`progress_div flex items-center text-sm bg-success/35 capitalize w-fit p-1 px-2 rounded-2xl gap-1` + " " + StatusColor}>
+              <StatusIcon className="size-4" />
               {status}
             </div>)}
           </div>
