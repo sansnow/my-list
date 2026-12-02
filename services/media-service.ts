@@ -3,6 +3,13 @@ import type { Media } from "@/types/media";
 
 
 export async function getMedia(): Promise<Media[]>{
+    // const response = await fetch(
+    //     `${process.env.APP_URL}/library`
+    // )
+
+    // console.log("hello ji")
+    // console.log(response)
+
     return mockMedia;    
 }
 

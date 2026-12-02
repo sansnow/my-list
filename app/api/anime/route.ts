@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import type {SearchMedia } from "@/types/media";
+
 
 const query = `
     query ($search: String){
@@ -7,14 +9,10 @@ const query = `
           id
           title {
             english
-            romaji
           }
           description(asHtml: false)
           coverImage {
-            large
             medium
-            color
-            extraLarge
           }
           seasonYear
         }
@@ -26,14 +24,10 @@ type RawApiData = {
   id: number;
   title: {
     english: string | null;
-    romaji: string;
   };
   description: string;
   coverImage: {
-    large: string;
     medium: string;
-    extraLarge: string;
-    color: string | null;
   };
   seasonYear: null | number;
 };
@@ -79,7 +73,17 @@ export async function GET(request: NextRequest) {
 
     const apiRawDataArray: RawApiData[] = data.data.Page.media;
 
-    return NextResponse.json(apiRawDataArray);
+    const normalisedData: SearchMedia[] = apiRawDataArray.map((item) => ({
+      id: item.id.toString(),
+      title: item.title.english || "",
+      description: item.description,
+      coverUrl: item.coverImage.medium,
+      releaseYear: item.seasonYear,
+      type: "anime",
+    }))
+
+
+    return NextResponse.json(normalisedData);
   } catch (error) {
     return NextResponse.json({ error, status: 500 });
   }

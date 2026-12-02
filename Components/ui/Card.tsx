@@ -2,6 +2,10 @@ import type { Media } from "@/types/media";
 import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide-react";
 import Image from "next/image";
 
+type CardProps = Media & {
+  showStatus?: boolean;
+}
+
 const Card = ({
   title,
   type,
@@ -9,8 +13,8 @@ const Card = ({
   status = "in_progress",
   coverUrl,
   releaseYear = 1999,
-}: Media, showStatus = true) => {
-
+  showStatus = true
+}: CardProps) => {
   const statusIcons = {
     planned: Bookmark,
     in_progress: CirclePlay,
