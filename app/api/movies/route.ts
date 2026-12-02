@@ -1,4 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { MoviesSearchMedia, SearchMedia } from "@/types/media";
+
+
+type RawMovieData = {
+    Title: string;
+    Year: string;
+    imdbID: string;
+    Poster: string;
+}
+
+type OMDbResponse = {
+    Search?: RawMovieData[];
+    Response: "True" | "False";
+    Error?: string;
+}
 
 export async function GET(request: NextRequest) {
     const search = request.nextUrl.searchParams.get("query")?.trim();
@@ -20,6 +35,7 @@ export async function GET(request: NextRequest) {
         const params = new URLSearchParams({
             apikey: apiKey,
             s: search,
+            plot: "short",
             type: "movie",
         })
 
@@ -29,16 +45,32 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: "failed to get movie data from the api" }, { status: response.status });
         }
 
-        const data = await response.json()
+        const data: OMDbResponse = await response.json()
 
-        if (!data) {
+        if (data.Response === "False") {
+            if (data.Error === "Movie not found!") {
+                return NextResponse.json([]);
+            }
+
+
             return NextResponse.json(
-                { error: "Anime request Failed" },
+                { error: data.Error ?? "Search failed" },
                 { status: 502 },
             );
         }
 
-        return NextResponse.json(data);
+        const movies: SearchMedia[] = (data.Search ?? []).map((movie) => ({
+            id: movie.imdbID,
+            title: movie.Title,
+            type: "movie",
+            coverUrl: movie.Poster === "N/A"
+                ? null 
+                : movie.Poster,
+            releaseYear: Number(movie?.Year),
+        }));
+
+
+        return NextResponse.json(movies );
     } catch (error) {
         return NextResponse.json(error, { status: 500 })
     }

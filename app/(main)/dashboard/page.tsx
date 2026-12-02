@@ -1,11 +1,20 @@
-import Image from "next/image";
-import Navbar from "@/Components/ui/Navbar";
 import { getMedia } from "@/services/media-service";
-import Sidebar from "@/Components/ui/Sidebar";
 import Card from "@/Components/ui/Card";
+import { MediaType } from "@/types/media";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ query?: string , type?: MediaType }>;
+}) {
   const media = await getMedia();
+
+  const { query, type } = await searchParams;
+
+  if (query?.trim()) {
+    console.log("from dashboard ::", query);
+    console.log("type from dashboard ::", type);
+  }
 
   return (
     <div className="text-3xl overflow-hidden">

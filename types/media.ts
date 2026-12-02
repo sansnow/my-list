@@ -1,5 +1,4 @@
 export type MediaType = "anime" | "movie" | "game" | "book";
-//   | "music";
 
 export type StatusType =
   "planned" | "in_progress" | "completed" | "on_hold" | "dropped";
@@ -12,7 +11,6 @@ export interface Media {
   coverUrl: string;
   releaseYear?: number;
   status: StatusType;
-  // totalUnits?: number;
 }
 
 export type RawAnimeApiData = {
@@ -28,6 +26,14 @@ export interface SearchMedia {
   type: MediaType;
   title: string;
   description?: string | null;
+  coverUrl?: string | null;
+  releaseYear?: number | null;
+}
+
+export interface MoviesSearchMedia {
+  id: string;
+  type: MediaType;
+  title: string;
   coverUrl?: string | null;
   releaseYear?: number | null;
 }

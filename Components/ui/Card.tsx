@@ -29,15 +29,14 @@ const Card = ({
 
   const StatusIcon = statusIcons[status];
   const StatusColor = statusColors[status];
-  console.log(status);
-  
   return (
     <div className=" bg-card rounded-xl border border-border flex flex-col">
       <div>
         <div className="w-full rounded-xl relative aspect-16/10 overflow-hidden">
           <Image
             alt="cover image"
-            fill
+            fill={true}
+            sizes="22vw"
             className="object-cover w-full"
             src={coverUrl}
           ></Image>
