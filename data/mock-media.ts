@@ -34,6 +34,7 @@ export const mockMedia: Media[] = [
         title: "undertale",
         coverUrl: "/images/undertale.webp",
         releaseYear: 2012,
+        description: " a 2015 role-playing video game created by Toby Fox where you play as a child who falls into the Underground—a secluded realm of monsters sealed beneath the Earth—and can choose to spare and befriend enemies instead of killing them",
         status: "on_hold",
     }
 ]

@@ -8,10 +8,10 @@ export default async function Home() {
   const media = await getMedia();
 
   return (
-    <div className="text-3xl h-screen overflow-hidden">
+    <div className="text-3xl overflow-hidden">
       <h1 className="my-2">dashboard</h1>
 
-      <div className="grid grid-cols-4 gap-2 ">
+      <div className="grid grid-cols-3 gap-2 ">
         {media.map((mediaa, idx) => (
           <Card
             key={idx}
