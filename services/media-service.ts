@@ -1,20 +1,34 @@
 import { mockMedia } from "@/data/mock-media";
-import type { Media } from "@/types/media";
+import type { Media, SupabaseMedia } from "@/types/media";
+import { cookies } from "next/headers";
 
 
-export async function getMedia(): Promise<Media[]>{
-    // const response = await fetch(
-    //     `${process.env.APP_URL}/library`
-    // )
+export async function getLibraryMedia(): Promise<SupabaseMedia[]> {
 
-    // console.log("hello ji")
-    // console.log(response)
+    const cookieStore = await cookies();
+    const response = await fetch(
+        `${process.env.APP_URL}/api/library`,
+        {
+            headers: {
+                Cookie: cookieStore.toString(),
+            },
+        }
+    );
 
-    return mockMedia;    
+    if(!response.ok){
+        throw new Error("Failed to fetch library");
+    };
+
+    const data: SupabaseMedia[] = await response.json();
+
+    console.log("hello ji")
+    console.log("api response", data)
+
+    return data;
 }
 
 export async function getMediaById(
     id: string
-): Promise< Media | undefined> {
+): Promise<Media | undefined> {
     return mockMedia.find((media) => media.id == id)
 }

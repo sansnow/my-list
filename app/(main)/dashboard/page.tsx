@@ -1,7 +1,8 @@
-import { getMedia } from "@/services/media-service";
+import { getLibraryMedia } from "@/services/media-service";
 import Card from "@/Components/ui/Card";
-import { MediaType, SearchMedia } from "@/types/media";
+import { Media, MediaType, SearchMedia, SupabaseMedia } from "@/types/media";
 import { cookies } from "next/headers";
+import ClearResults from "@/Components/ui/ClearResults";
 
 export default async function Home({
   searchParams,
@@ -12,7 +13,6 @@ export default async function Home({
 
   let searchResults: SearchMedia[] = [];
   let errorMessage = "";
-
 
   const endpoints: Record<MediaType, string> = {
     movie: "/api/movies",
@@ -46,7 +46,7 @@ export default async function Home({
           cache: "no-store",
         }
       );
-      
+
       if (!response.ok) {
         throw new Error("Failed to fetch");
       }
@@ -58,14 +58,23 @@ export default async function Home({
     }
   }
 
-  // const media = await getMedia();
+  const media: SupabaseMedia[] = await getLibraryMedia();
 
-  // console.log(media);
+  console.log(media);
 
   return (
     <div className="text-3xl overflow-hidden">
       <h1 className="my-2">
-        {isSearching ? `Search results for ${query}` : "Dashboard"}
+        {isSearching ?
+          (
+            <span className="text-lg">
+              Search results for : <span className="font-bold text-accent">{query}</span>
+              {"   "}
+
+              <ClearResults />
+            </span>
+          )
+          : "your content"}
       </h1>
 
       {errorMessage && <p>{errorMessage}</p>}
@@ -74,19 +83,35 @@ export default async function Home({
         {
           isSearching
             ? searchResults.map((item, idx) => (
-             item.title.trim() != "" && <Card 
-              id={item.id}
-              coverUrl={item.coverUrl || ""} 
-              status="in_progress" 
-              title={item.title} 
-              type={item.type}
-              description={item.description || ""}
-              releaseYear={Number(item.releaseYear)}
-              key={idx}
-              showStatus={false}
+              item.title.trim() != "" && <Card
+                id={item.id}
+                coverUrl={item.coverUrl || ""}
+                status="in_progress"
+                title={item.title}
+                type={item.type}
+                description={item.description || ""}
+                releaseYear={Number(item.releaseYear)}
+                key={idx}
+                showStatus={false}
               />)
             )
-            : ""
+            : (
+              media.map((item, idx) => (
+                <Card
+                  showAddtoLibBtn={false}
+                  coverUrl={item.cover_url}
+                  description={item.description}
+                  key={idx}
+                  releaseYear={Number(item.release_year)}
+                  showStatus={true}
+                  id={item.id}
+                  status="in_progress"
+                  title={item.title}
+                  type={item.type}
+                />
+              ))
+
+            )
         }
       </div>
     </div>

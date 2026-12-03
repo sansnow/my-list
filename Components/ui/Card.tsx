@@ -1,9 +1,11 @@
-import type { Media } from "@/types/media";
+import type { Media, SearchMedia } from "@/types/media";
 import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide-react";
 import Image from "next/image";
+import AddToLibrary from "./AddToLibrary";
 
 type CardProps = Media & {
   showStatus?: boolean;
+  showAddtoLibBtn?: boolean
 }
 
 const Card = ({
@@ -13,7 +15,9 @@ const Card = ({
   status = "in_progress",
   coverUrl,
   releaseYear = 1999,
-  showStatus = true
+  id,
+  showStatus = true,
+  showAddtoLibBtn = true
 }: CardProps) => {
   const statusIcons = {
     planned: Bookmark,
@@ -33,12 +37,25 @@ const Card = ({
 
   const StatusIcon = statusIcons[status];
   const StatusColor = statusColors[status];
+
+
+  const media: SearchMedia = {
+    id,
+    coverUrl,
+    description,
+    releaseYear,
+    title,
+    type,
+  }
+
+
+
   return (
     <div className=" bg-card rounded-xl border border-border flex flex-col">
       <div>
         <div className="w-full rounded-xl relative aspect-16/10 overflow-hidden">
           {
-            coverUrl.trim() != "" ?
+            coverUrl?.trim() != "" ?
             (  <Image
                 alt="cover image"
                 fill={true}
@@ -70,9 +87,11 @@ const Card = ({
             {description && description.split(" ")?.length > 20 ? description.split(" ").slice(0,20).join(" ") + "....." : description}
           </p>
 
-          <button className="bg-primary text-primary-foreground hover:bg-primary-hover active:scale-90 duration-200 text-xl font-semibold py-2 rounded-xl cursor-pointer" >
+          {/* <button className="bg-primary text-primary-foreground hover:bg-primary-hover active:scale-90 duration-200 text-xl font-semibold py-2 rounded-xl cursor-pointer" >
             Add to Library
-          </button>
+          </button> */}
+
+          {showAddtoLibBtn && <AddToLibrary media={media}/>}
         </div>
       </div>
     </div>

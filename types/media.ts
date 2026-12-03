@@ -13,6 +13,20 @@ export interface Media {
   status: StatusType;
 }
 
+export interface SupabaseMedia {
+  id: string,
+  user_id: string,
+  external_id: string,
+  type: MediaType,
+  title: string,
+  description: string,
+  cover_url: string,
+  release_year: string,
+  status: StatusType,
+  progress: number,
+  created_at: string,
+}
+
 export type RawAnimeApiData = {
   title: string;
   description: string;
