@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { Media } from "@/types/media";
+import type { SearchMedia } from "@/types/media";
 
 
 type RawApiBookData = {
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
 
         const data: RawBookApiData = await response.json();
 
-        const books = data.docs.map((book) => ({
+        const rawBooks = data.docs.map((book) => ({
             id: book.key.replace("/works/", ""),
             author: book.author_name,
             title: book.title,
@@ -53,6 +53,15 @@ export async function GET(request: NextRequest) {
             ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg`
             : null,
             releaseYear: book.first_publish_year ?? null,
+        }));
+
+        const books: SearchMedia[] = rawBooks.map((book) => ({
+            id: book.id,
+            title: book.title,
+            coverUrl: book.coverUrl,
+            description: book.description,
+            releaseYear: book.releaseYear,
+            type: "book",            
         }));
 
         return NextResponse.json(

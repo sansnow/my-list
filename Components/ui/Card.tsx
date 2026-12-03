@@ -37,14 +37,18 @@ const Card = ({
     <div className=" bg-card rounded-xl border border-border flex flex-col">
       <div>
         <div className="w-full rounded-xl relative aspect-16/10 overflow-hidden">
-          <Image
-            alt="cover image"
-            fill={true}
-            sizes="22vw"
-            quality={100}
-            className="object-cover w-full"
-            src={coverUrl}
-          ></Image>
+          {
+            coverUrl.trim() != "" ?
+            (  <Image
+                alt="cover image"
+                fill={true}
+                sizes="22vw"
+                quality={100}
+                className="object-cover w-full"
+                src={coverUrl}
+              ></Image>)
+              : "Image not found"
+          }
         </div>
 
         <div className="p-2 flex flex-col gap-y-2.5">

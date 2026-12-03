@@ -17,8 +17,8 @@ export default async function Home({
   const endpoints: Record<MediaType, string> = {
     movie: "/api/movies",
     anime: "/api/anime",
-    book: "/api/book",
-    game: "/api/game",
+    book: "/api/books",
+    game: "/api/games",
   };
 
   const endpoint = type ? endpoints[type] : undefined;
@@ -46,7 +46,7 @@ export default async function Home({
           cache: "no-store",
         }
       );
-
+      
       if (!response.ok) {
         throw new Error("Failed to fetch");
       }
@@ -79,7 +79,7 @@ export default async function Home({
               coverUrl={item.coverUrl || ""} 
               status="in_progress" 
               title={item.title} 
-              type="anime"
+              type={item.type}
               description={item.description || ""}
               releaseYear={Number(item.releaseYear)}
               key={idx}
