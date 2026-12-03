@@ -12,7 +12,7 @@ const query = `
           }
           description(asHtml: false)
           coverImage {
-            medium
+            large
           }
           seasonYear
         }
@@ -27,7 +27,7 @@ type RawApiData = {
   };
   description: string;
   coverImage: {
-    medium: string;
+    large: string;
   };
   seasonYear: null | number;
 };
@@ -77,7 +77,7 @@ export async function GET(request: NextRequest) {
       id: item.id.toString(),
       title: item.title.english || "",
       description: item.description,
-      coverUrl: item.coverImage.medium,
+      coverUrl: item.coverImage.large,
       releaseYear: item.seasonYear,
       type: "anime",
     }))

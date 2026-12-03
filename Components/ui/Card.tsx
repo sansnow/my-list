@@ -41,6 +41,7 @@ const Card = ({
             alt="cover image"
             fill={true}
             sizes="22vw"
+            quality={100}
             className="object-cover w-full"
             src={coverUrl}
           ></Image>

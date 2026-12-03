@@ -70,11 +70,11 @@ export default async function Home({
 
       {errorMessage && <p>{errorMessage}</p>}
 
-      <div className="grid grid-cols-3 gap-2 ">
+      <div className="grid grid-cols-3 gap-4 ">
         {
           isSearching
             ? searchResults.map((item, idx) => (
-              <Card 
+             item.title.trim() != "" && <Card 
               id={item.id}
               coverUrl={item.coverUrl || ""} 
               status="in_progress" 
@@ -83,6 +83,7 @@ export default async function Home({
               description={item.description || ""}
               releaseYear={Number(item.releaseYear)}
               key={idx}
+              showStatus={false}
               />)
             )
             : ""
