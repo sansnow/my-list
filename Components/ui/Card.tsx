@@ -2,6 +2,7 @@ import type { Media, SearchMedia } from "@/types/media";
 import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide-react";
 import Image from "next/image";
 import AddToLibrary from "./AddToLibrary";
+import CardStatus from "./CardStatus";
 
 type CardProps = Media & {
   showStatus?: boolean;
@@ -19,25 +20,6 @@ const Card = ({
   showStatus = true,
   showAddtoLibBtn = true
 }: CardProps) => {
-  const statusIcons = {
-    planned: Bookmark,
-    in_progress: CirclePlay,
-    completed: CheckCircle2,
-    on_hold: CirclePause,
-    dropped: CircleX,
-  };
-
-   const statusColors = {
-    planned: "text-info",
-    in_progress: "text-warning",
-    completed: "text-success",
-    on_hold: "text-accent",
-    dropped: "text-danger",
-  };
-
-  const StatusIcon = statusIcons[status];
-  const StatusColor = statusColors[status];
-
 
   const media: SearchMedia = {
     id,
@@ -69,12 +51,9 @@ const Card = ({
         </div>
 
         <div className="p-2 flex flex-col gap-y-2.5">
-          <div className="flex items-center justify-between">
+          <div className="flex justify-between w-full ">
             <h1 className="text-2xl font-bold capitalize">{title.replace("_", " ")}</h1>
-            {showStatus && (<div className={`progress_div flex items-center text-sm bg-success/35 capitalize w-fit p-1 px-2 rounded-2xl gap-1` + " " + StatusColor}>
-              <StatusIcon className="size-4" />
-              {status}
-            </div>)}
+            {showStatus && (<CardStatus status={status}/> )}
           </div>
 
           <div className="text-lg opacity-80 flex items-center gap-1">
@@ -86,10 +65,6 @@ const Card = ({
           <p className="text-sm opacity-80">
             {description && description.split(" ")?.length > 20 ? description.split(" ").slice(0,20).join(" ") + "....." : description}
           </p>
-
-          {/* <button className="bg-primary text-primary-foreground hover:bg-primary-hover active:scale-90 duration-200 text-xl font-semibold py-2 rounded-xl cursor-pointer" >
-            Add to Library
-          </button> */}
 
           {showAddtoLibBtn && <AddToLibrary media={media}/>}
         </div>
