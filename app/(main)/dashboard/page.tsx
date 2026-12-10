@@ -98,7 +98,7 @@ export default async function Home({
                   releaseYear={Number(item.release_year)}
                   showStatus={true}
                   id={item.id}
-                  status="in_progress"
+                  status={item.status}
                   title={item.title}
                   type={item.type}
                 />

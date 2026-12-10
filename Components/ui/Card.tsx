@@ -1,5 +1,4 @@
 import type { Media, SearchMedia } from "@/types/media";
-import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide-react";
 import Image from "next/image";
 import AddToLibrary from "./AddToLibrary";
 import CardStatus from "./CardStatus";
@@ -14,7 +13,7 @@ const Card = ({
   title,
   type,
   description,
-  status = "in_progress",
+  status,
   coverUrl,
   releaseYear = 1999,
   id,
@@ -32,27 +31,27 @@ const Card = ({
   }
 
   return (
-    <div className=" bg-card rounded-xl border border-border flex flex-col">
-      <div>
-        <div className="w-full rounded-xl relative aspect-16/10 overflow-hidden">
+    <div className=" bg-card rounded-xl border border-border flex flex-col h-full">
+      <div className="flex flex-col flex-1">
+        <div className="w-full flex-1 h-full  rounded-xl relative aspect-16/10 overflow-hidden">
           {
             coverUrl?.trim() != "" ?
-            (  <Image
+              (<Image
                 alt="cover image"
                 fill={true}
                 sizes="22vw"
                 quality={100}
-                className="object-cover w-full"
+                className="object-cover w-full "
                 src={coverUrl}
               ></Image>)
               : "Image not found"
           }
         </div>
 
-        <div className="p-2 flex flex-col gap-y-2.5">
+        <div className="p-2 flex flex-col gap-y-2.5 flex-1">
           <div className="flex justify-between w-full ">
             <h1 className="text-2xl font-bold capitalize">{title.replace("_", " ")}</h1>
-            {showStatus && (<CardStatus id={id} status={status}/> )}
+            {showStatus && (<CardStatus id={id} status={status} />)}
           </div>
 
           <div className="text-lg opacity-80 flex items-center gap-1">
@@ -62,10 +61,13 @@ const Card = ({
           </div>
 
           <p className="text-sm opacity-80">
-            {description && description.split(" ")?.length > 20 ? description.split(" ").slice(0,20).join(" ") + "....." : description}
+            {description && description.split(" ")?.length > 20 ? description.split(" ").slice(0, 20).join(" ") + "....." : description}
           </p>
 
-          {showAddtoLibBtn ? <AddToLibrary media={media}/> : <RemoveFromLibBtn/>}
+          <div className="mt-auto ">
+            {showAddtoLibBtn ? <AddToLibrary media={media} /> : <RemoveFromLibBtn media={media} />}
+
+          </div>
         </div>
       </div>
     </div>

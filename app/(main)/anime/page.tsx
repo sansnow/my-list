@@ -15,13 +15,12 @@ const AnimeLibrary = async () => {
         item.title.trim() != "" && <Card
           id={item.id}
           coverUrl={item.cover_url || ""}
-          status="in_progress"
+          status={item.status}
           title={item.title}
           type={item.type}
           description={item.description || ""}
           releaseYear={Number(item.release_year)}
           key={idx}
-          showStatus={false}
           showAddtoLibBtn={false}
         />
       ))

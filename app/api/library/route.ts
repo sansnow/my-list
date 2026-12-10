@@ -35,8 +35,6 @@ export async function POST(request: NextRequest) {
 
     const media = result.data;
 
-    
-
     const { data, error } = await supabase
         .from("library_items")
         .insert({
@@ -99,3 +97,52 @@ export async function GET() {
 
     return NextResponse.json(data);
 }
+
+export async function DELETE(request: NextRequest) {
+    const supabase = await createClient();
+
+    const {data: {user}, error: authError} = await supabase.auth.getUser();
+
+    if (authError || !user) {
+        return NextResponse.json(
+            { error: "Unauthorised Access" },
+            { status: 401 }
+        );
+    }
+
+    const id = request.nextUrl.searchParams.get("id")?.trim();
+
+    if (!id) {
+        return NextResponse.json(
+            { error: "An id is required" },
+            { status: 400 }
+        );
+    }
+
+    const {data, error} = await supabase
+        .from("library_items")
+        .delete() 
+        .eq("id", id)
+        .eq("user_id", user.id)
+        .select("external_id")
+        .maybeSingle();
+
+    if (error) {
+        return NextResponse.json(
+            { error: "Failed to remove this media" },
+            { status: 500 }
+        );
+    }
+
+    if (!data) {
+        return NextResponse.json(
+            { error: "Media not found" },
+            { status: 404 },
+        );
+    }
+
+    return NextResponse.json(
+        { message: "Media removed successfully"},
+        { status: 200 }
+    )
+};
