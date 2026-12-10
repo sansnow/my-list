@@ -1,6 +1,6 @@
 import { getLibraryMedia } from "@/services/media-service";
 import Card from "@/Components/ui/Card";
-import { Media, MediaType, SearchMedia, SupabaseMedia } from "@/types/media";
+import { MediaType, SearchMedia, SupabaseMedia } from "@/types/media";
 import { cookies } from "next/headers";
 import ClearResults from "@/Components/ui/ClearResults";
 
@@ -31,10 +31,10 @@ export default async function Home({
         query: query.trim(),
       });
 
-      console.log("query :: ", query);
-      console.log("isSearching :: ", isSearching);
-      console.log("endpoint :: ", endpoint);
-      console.log("type :: ", type);
+      // console.log("query :: ", query);
+      // console.log("isSearching :: ", isSearching);
+      // console.log("endpoint :: ", endpoint);
+      // console.log("type :: ", type);
 
 
       const response = await fetch(
@@ -60,7 +60,7 @@ export default async function Home({
 
   const media: SupabaseMedia[] = await getLibraryMedia();
 
-  console.log(media);
+  // console.log(media);
 
   return (
     <div className="text-3xl overflow-hidden">

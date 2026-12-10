@@ -1,11 +1,12 @@
 "use client"
 
+import { udpateStatus } from '@/actions/card-actions';
 import { StatusType } from '@/types/media';
 import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from 'lucide-react';
 import { useState } from 'react'
+import { toast } from 'react-toastify';
 
-const CardStatus = ({ status }: { status: StatusType }) => {
-
+const CardStatus = ({ id, status }: { id: string, status: StatusType }) => {
     const statusIcons = {
         planned: Bookmark,
         in_progress: CirclePlay,
@@ -23,7 +24,7 @@ const CardStatus = ({ status }: { status: StatusType }) => {
     };
 
     const [currentStatus, setCurrentStatus] = useState(status);
-    
+
     const StatusColor = statusColors[currentStatus];
 
     const allStatus: StatusType[] = ["planned", "in_progress", "completed", "on_hold", "dropped"];
@@ -33,9 +34,18 @@ const CardStatus = ({ status }: { status: StatusType }) => {
     const StatusIcon = statusIcons[currentStatus];
     let remainingStatus = allStatus.filter((item) => item != currentStatus);
 
-    const handleStatusClick = (status: StatusType) => {
+    const handleStatusClick = async (status: StatusType) => {
+        const result = await udpateStatus(id, status);
+
+        if (!result.success) {
+            toast.error(result.error);
+            return;
+        }
+
         setCurrentStatus(status);
         setIsOpen(false)
+
+        toast.success("Status updated!");
     }
 
     return (

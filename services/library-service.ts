@@ -1,4 +1,4 @@
-import type { SearchMedia, SupabaseMedia } from "@/types/media";
+import type { SearchMedia } from "@/types/media";
 
 export async function addMediaToLibrary(media:SearchMedia) {
     const response = await fetch("/api/library", {

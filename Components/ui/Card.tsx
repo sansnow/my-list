@@ -30,8 +30,6 @@ const Card = ({
     type,
   }
 
-
-
   return (
     <div className=" bg-card rounded-xl border border-border flex flex-col">
       <div>
@@ -53,7 +51,7 @@ const Card = ({
         <div className="p-2 flex flex-col gap-y-2.5">
           <div className="flex justify-between w-full ">
             <h1 className="text-2xl font-bold capitalize">{title.replace("_", " ")}</h1>
-            {showStatus && (<CardStatus status={status}/> )}
+            {showStatus && (<CardStatus id={id} status={status}/> )}
           </div>
 
           <div className="text-lg opacity-80 flex items-center gap-1">

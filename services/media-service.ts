@@ -4,7 +4,6 @@ import { cookies } from "next/headers";
 
 
 export async function getLibraryMedia(): Promise<SupabaseMedia[]> {
-
     const cookieStore = await cookies();
     const response = await fetch(
         `${process.env.APP_URL}/api/library`,
@@ -20,9 +19,6 @@ export async function getLibraryMedia(): Promise<SupabaseMedia[]> {
     };
 
     const data: SupabaseMedia[] = await response.json();
-
-    console.log("hello ji")
-    console.log("api response", data)
 
     return data;
 }
