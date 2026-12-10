@@ -31,19 +31,12 @@ export default async function Home({
         query: query.trim(),
       });
 
-      // console.log("query :: ", query);
-      // console.log("isSearching :: ", isSearching);
-      // console.log("endpoint :: ", endpoint);
-      // console.log("type :: ", type);
-
-
       const response = await fetch(
         `${process.env.APP_URL}${endpoint}?${params}`,
         {
           headers: {
             Cookie: cookieStore.toString(),
           },
-          cache: "no-store",
         }
       );
 

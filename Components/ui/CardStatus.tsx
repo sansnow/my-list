@@ -43,7 +43,7 @@ const CardStatus = ({ id, status }: { id: string, status: StatusType }) => {
         }
 
         setCurrentStatus(status);
-        setIsOpen(false)
+        setIsOpen(false);
 
         toast.success("Status updated!");
     }

@@ -3,6 +3,7 @@ import { Bookmark, CheckCircle2, CirclePause, CirclePlay, CircleX } from "lucide
 import Image from "next/image";
 import AddToLibrary from "./AddToLibrary";
 import CardStatus from "./CardStatus";
+import RemoveFromLibBtn from "./RemoveFromLibBtn";
 
 type CardProps = Media & {
   showStatus?: boolean;
@@ -57,14 +58,14 @@ const Card = ({
           <div className="text-lg opacity-80 flex items-center gap-1">
             <h3 className="capitalize">{type}</h3>
             <div className="dot w-1 h-1 mt-1 bg-white rounded-full opacity-70"></div>
-            <h3 className="">{releaseYear}</h3>
+            <h3 className="">{releaseYear ? releaseYear : ""}</h3>
           </div>
 
           <p className="text-sm opacity-80">
             {description && description.split(" ")?.length > 20 ? description.split(" ").slice(0,20).join(" ") + "....." : description}
           </p>
 
-          {showAddtoLibBtn && <AddToLibrary media={media}/>}
+          {showAddtoLibBtn ? <AddToLibrary media={media}/> : <RemoveFromLibBtn/>}
         </div>
       </div>
     </div>

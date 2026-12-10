@@ -35,6 +35,8 @@ export async function POST(request: NextRequest) {
 
     const media = result.data;
 
+    
+
     const { data, error } = await supabase
         .from("library_items")
         .insert({
