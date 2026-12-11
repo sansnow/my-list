@@ -12,11 +12,11 @@ export default function Sidebar({ email }: { email: string | undefined }) {
     const sidebarIcons = [<LayoutGrid />, <CatIcon />, <Book />, <Tv />, <Gamepad2Icon />]
 
     return (
-        <div className={`flex flex-col h-[97vh] transition-all duration-300 bg-sidebar border border-border m-3 rounded-sm p-2 px-4 ${isOpen ? 'w-1/5' : 'w-16 flex items-start justify-center'}`}>
+        <div className={`flex flex-col h-[97vh] transition-all duration-300 bg-sidebar border border-border m-3 rounded-sm p-2 px-4 ${isOpen ? 'w-1/5' : 'w-16 flex items-start '}`}>
             <div onClick={() => setIsOpen(!isOpen)} className="mt-4 flex items-center text-xl justify-between transition-all duration-400">
                 {isOpen && <h1>My List</h1>}
-                <div className="cursor-pointer w-5 h-5">
-                    {isOpen ? <PanelLeftClose onClick={() => setIsOpen(!isOpen)} className="w-full h-full" /> : <PanelLeftOpen onClick={() => setIsOpen(!isOpen)} className="w-full h-full" />}
+                <div className={isOpen ? "cursor-pointer w-5 h-5" : "cursor-pointer"}>
+                    {isOpen ? <PanelLeftClose onClick={() => setIsOpen(!isOpen)} className="w-full h-full" /> : <PanelLeftOpen onClick={() => setIsOpen(!isOpen)} className="w-full h-full " />}
                 </div>
             </div>
 

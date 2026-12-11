@@ -72,7 +72,7 @@ export default async function Home({
 
       {errorMessage && <p>{errorMessage}</p>}
 
-      <div className="grid grid-cols-3 gap-4 ">
+      <div className="grid xl:not-first:grid-cols-4 gap-4 sm:grid-cols-1 lg:grid-cols-3">
         {
           isSearching
             ? searchResults.map((item, idx) => (

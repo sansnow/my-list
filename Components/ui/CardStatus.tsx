@@ -49,7 +49,7 @@ const CardStatus = ({ id, status }: { id: string, status: StatusType }) => {
     }
 
     return (
-        <div className="relative h-full w-1/3 ">
+        <div className="relative h-full w-1/3 z-10">
             <h2 onClick={() => setIsOpen(!isOpen)} className={`progress_div flex items-center text-sm bg-success/35 capitalize w-full p-1 px-2 rounded-md gap-1 whitespace-nowrap shrink-0 cursor-pointer hover:bg-secondary-hover active:scale-90 duration-200` + " " + StatusColor}>
                 <StatusIcon className="size-4" />
                 <span>{currentStatus.replace("_", " ")}</span>
