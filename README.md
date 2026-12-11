@@ -13,6 +13,90 @@ basically track and manage all your animes , books , games and movies at one pla
 - How the searching look like
 ![Search](./public/preview/search.png)
 
+# Local Setup instructions
+
+1. Clone the repo
+
+```sh
+git clone https://github.com/sansnow/my-list.git
+cd my-list
+```
+
+2. Install dependencies
+
+```sh
+npm install
+```
+
+3. Configure Environment Variables
+Create a .env.local file in the root directory of the project.
+
+you can create a new supabase project on your supabase dashbaord and get supabase variables. refer to [omdb](https://www.omdbapi.com/) and [rawg](https://rawg.io/) to get their api keys.
+
+```
+APP_URL=http://localhost:3000
+
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+
+OMDB_API_KEY=your_omdb_api_key
+RAWG_API_KEY=your_rawg_api_key
+```
+
+4. Setup the supabase database 
+
+go to SQL editor on your supabase dashbaord and run the following SQL for creating the library_items table :-
+
+```
+create table public.library_items (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references auth.users(id) on delete cascade,
+    external_id text not null,
+    type text not null check (type in ('anime', 'movie', 'game', 'book')),
+    title text not null,
+    description text,
+    cover_url text,
+    release_year integer,
+    status text not null default 'planned'
+        check (status in ('planned', 'in_progress', 'completed', 'on_hold', 'dropped')),
+    progress integer not null default 0 check (progress >= 0),
+    rating integer check (rating between 1 and 10),
+    notes text,
+    created_at timestamptz default now(),
+    unique (user_id, type, external_id)
+);
+```
+
+Enable Row Level Security (RLS) using :-
+
+```
+alter table public.library_items enable row level security;
+
+create policy "Users can manage their own library"
+on public.library_items
+for all
+to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+```
+
+5. Enable Supabase Auth
+
+Enable the email auth provider in Authentication -> Sign In/Providers menu.
+
+set the site url to your local dev url (ex: http://localhost:3000)
+
+also add ```http://localhost:3000/**``` to the allowed redirect Urls for local development.
+
+
+5. Start the dev server!
+
+```
+npm run dev
+```
+
+now just open ```http://localhost:3000``` in your browser and create an account and use the app as you like!
+
 # Features
 
 - Search anime, books, games and movies 
@@ -44,7 +128,7 @@ basically track and manage all your animes , books , games and movies at one pla
     - GET /api/library/type - get media by type 
 
 # Motivation
-I play alot of games , watch anime & movies and read books, so i wanted to track only these things in a minimal , modern and easy to use UI interface but most of the existing solutions were either bloated, complicated or didn't support all of these medias. so that's why i made this project. its supposed to be a simple media tracking app without collecting any unnecessary data or getting in your way.
+I play alot of games , watch anime & movies and read books, so i wanted to track only these things in a minimal , modern and easy to use UI interface but most of the existing solutions were either bloated, complicated or didn't support all of these medias. so that's why i made this project. its supposed to be your everyday content tracking site without collecting any unnecessary data or getting in your way.
 
 # Tech Stack
 
@@ -56,7 +140,6 @@ I play alot of games , watch anime & movies and read books, so i wanted to track
 - PostgreSQL
 - Zod
 - React Toastify
-
 
 # AI
 
