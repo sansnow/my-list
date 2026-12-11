@@ -13,6 +13,22 @@ basically track and manage all your animes , books , games and movies at one pla
 - How the searching look like
 ![Search](./public/preview/search.png)
 
+# Demo Account For Live Demo 
+email :- mister@email.man
+password :- password
+
+# Hard Parts 
+
+yap version :- 
+
+this was my first time dealing with four different apis, so the data wasn't normalised properly at start which gave me alot of trouble in the start, then handling server side and client side rendering parts of nextjs was a little hard to adapt to , as i frequently ran into "can't be used in server component" errors, (like making the sidebar but then adding email into sidebar required to make a wrapper on top of the sidebar was very confusing at start for me). then there's nextjs prerendering issues (ex. for calling cookies() , i had to shift the tsx code into another mini component and then wrap it into <suspense>). there were some other problems/hard parts too but this is the overall most confusing/hardest problems i faced (or confusing-to-adapt-to).
+
+key thingies :-
+- data normalisation of 4 different apis
+- diving components into server and client side components
+- next js prerendering errors (had to use suspense, connection(), router etc) 
+
+
 # Local Setup instructions
 
 1. Clone the repo
@@ -144,3 +160,6 @@ I play alot of games , watch anime & movies and read books, so i wanted to track
 # AI
 
 absolutely no AI was used to generate code for this project. It was a new learning project for me so i mostly used google and nextjs docs for how to do things in it. 
+
+> hackatime shows ~1h tagged as ai coding
+I'm fairly certain that the ~1 hour was logged because I had Copilot Chat open in the sidebar, even though I wasn't actively using it. I completely disabled it afterwards.

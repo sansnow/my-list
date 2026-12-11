@@ -54,12 +54,3 @@ export async function MediaLibraryByType(type: MediaType) {
 
     return { mediaResults, errorMessage };
 }
-
-
-
-// export async function getMediaById(
-//     id: string
-// ): Promise<Media | undefined> {
-//     return mockMedia.find((media) => media.id == id)
-// }
-
