@@ -56,7 +56,7 @@ export default async function Home({
   // console.log(media);
 
   return (
-    <div className="text-3xl overflow-hidden">
+    <div className="text-3xl overflow-hidden transition duration-100">
       <h1 className="my-2">
         {isSearching ?
           (
