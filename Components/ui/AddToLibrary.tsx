@@ -24,7 +24,7 @@ const AddToLibrary = ({ media }: { media: SearchMedia }) => {
 
     return (
         <>
-            <button onClick={addToLibrary} className="bg-primary text-primary-foreground hover:bg-primary-hover active:scale-90 duration-200 text-xl font-semibold py-2 rounded-xl cursor-pointer" >
+            <button onClick={addToLibrary} className="bg-primary text-primary-foreground w-full hover:bg-primary-hover active:scale-90 duration-200 text-xl font-semibold py-2 rounded-xl cursor-pointer" >
                 Add to Library
             </button>
             <ToastContainer
